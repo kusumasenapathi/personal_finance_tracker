@@ -1,23 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState, useEffect } from "react";
+import { getTransactions } from "./api";
+import TransactionForm from "./TransactionForm";
+import TransactionList from "./TransactionList";
+import "./App.css";
 
 function App() {
+  const [transactions, setTransactions] = useState([]);
+
+  const loadTransactions = async () => {
+    const data = await getTransactions();
+    setTransactions(data);
+  };
+
+  useEffect(() => {
+    loadTransactions();
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Personal Finance Tracker</h1>
+      <TransactionForm onAdd={loadTransactions} />
+      <TransactionList transactions={transactions} />
     </div>
   );
 }
